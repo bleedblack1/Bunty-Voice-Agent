@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Setup Database with Default Items"""
 import sys
 import os
@@ -9,11 +8,11 @@ from config.settings import DATABASE_URL
 
 def setup_sample_data():
     print("\n" + "="*60)
-    print("🗄️  bunty  DATABASE SETUP")
+    print(" bunty  DATABASE SETUP")
     print("="*60 + "\n")
     
     db = DatabaseManager(DATABASE_URL)
-    print("✅ Database connected\n")
+    print(" Database connected\n")
     
     items = [
         ("pizza", 299.0, "Delicious cheese pizza", "food", 50),
@@ -28,22 +27,22 @@ def setup_sample_data():
         ("juice", 89.0, "Fresh juice", "beverage", 150),
     ]
     
-    print("📦 Adding items...")
+    print(" Adding items...")
     added, skipped = 0, 0
     
     for name, price, desc, cat, stock in items:
         try:
             db.add_item(name, price, desc, cat, stock)
-            print(f"✅ {name:<15} ₹{price:<7.0f}")
+            print(f"{name:<15} ₹{price:<7.0f}")
             added += 1
         except:
-            print(f"⚠️  {name:<15} (exists)")
+            print(f" {name:<15} (exists)")
             skipped += 1
     
-    print(f"\n📊 Added: {added}, Skipped: {skipped}")
-    print(f"📦 Total: {len(db.get_all_items())} items\n")
+    print(f"\nAdded: {added}, Skipped: {skipped}")
+    print(f" Total: {len(db.get_all_items())} items\n")
     print("="*60)
-    print("✅ Database ready!")
+    print(" Database ready!")
     print("="*60 + "\n")
 
 if __name__ == "__main__":

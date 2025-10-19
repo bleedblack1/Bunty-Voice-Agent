@@ -1,4 +1,3 @@
-"""Text-to-Speech Engine"""
 import pyttsx3
 
 class TTSEngine:
@@ -17,16 +16,16 @@ class TTSEngine:
         except:
             pass
         
-        print(f"🔊 TTS Engine initialized (Rate: {rate} WPM)")
+        print(f" TTS Engine initialized (Rate: {rate} WPM)")
     
     def speak(self, text, print_text=True):
         if print_text:
-            print(f"🔊 [bunty]: {text}")
+            print(f" [bunty]: {text}")
         try:
             self.engine.say(text)
             self.engine.runAndWait()
         except Exception as e:
-            print(f"❌ TTS Error: {e}")
+            print(f"TTS Error: {e}")
     
     def stop(self):
         try:

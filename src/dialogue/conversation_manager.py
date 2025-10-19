@@ -16,7 +16,7 @@ class ConversationManager:
         self.context = {}
         self.retry_count = 0
         self.max_retries = 3
-        print("🤖 Conversation Manager initialized")
+        print("Conversation Manager initialized")
     
     def start_conversation(self):
         self.reset_context()
@@ -102,7 +102,7 @@ class ConversationManager:
                     order_number=order.order_number,
                     total_amount=order.final_amount)
             except Exception as e:
-                print(f"❌ Error: {e}")
+                print(f" Error: {e}")
                 return "Sorry, there was an error placing your order."
         
         self.state_machine.transition(ConversationState.CANCELLED)

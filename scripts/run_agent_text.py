@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-"""Text-Based Agent (No Microphone Needed)"""
 import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -12,17 +10,17 @@ from config.settings import DATABASE_URL
 class ChhotuAgentText:
     def __init__(self):
         print("\n" + "="*60)
-        print("🚀 CHHOTU AGENT (TEXT MODE)")
+        print(" Bunty AGENT (TEXT MODE)")
         print("="*60 + "\n")
         
         self.tts = TTSEngine(rate=150)
         self.db = DatabaseManager(DATABASE_URL)
         self.conversation = ConversationManager(self.db)
         
-        print(f"✅ Ready! ({len(self.db.get_all_items())} items in menu)")
+        print(f"Ready! ({len(self.db.get_all_items())} items in menu)")
     
     def run(self):
-        print("\n💡 Type your responses instead of speaking")
+        print("\ Type your responses instead of speaking")
         print("   Type 'quit' to exit\n")
         
         try:
@@ -30,14 +28,14 @@ class ChhotuAgentText:
                 cmd = input("\nType 'start' to begin (or 'quit'): ").strip().lower()
                 
                 if cmd == 'quit':
-                    print("\n👋 Goodbye!")
+                    print("\nGoodbye!")
                     break
                 
                 if cmd == 'start':
                     self.conversation_loop()
         
         except KeyboardInterrupt:
-            print("\n\n👋 Goodbye!")
+            print("\n\nGoodbye!")
     
     def conversation_loop(self):
         print("\n" + "="*60)
@@ -57,7 +55,7 @@ class ChhotuAgentText:
             state = self.conversation.state_machine.current_state.value
             if state in ['order_placed', 'cancelled']:
                 print("\n" + "="*60)
-                print("✅ Done!")
+                print(" Done!")
                 print("="*60)
                 self.conversation.reset_context()
                 break
@@ -69,8 +67,8 @@ class ChhotuAgentText:
 if __name__ == "__main__":
     db_check = DatabaseManager(DATABASE_URL)
     if len(db_check.get_all_items()) == 0:
-        print("\n⚠️  Database is empty!")
-        print("💡 Run: python scripts/setup_database.py\n")
+        print("\n  Database is empty!")
+        print(" Run: python scripts/setup_database.py\n")
         sys.exit(1)
     
     agent = ChhotuAgentText()
