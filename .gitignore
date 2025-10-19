@@ -1,0 +1,29 @@
+# Byte-compiled
+__pycache__/
+*.pyc
+*.pyo
+
+# Vosk model (optional - it's big, you can download it separately)
+vosk-model-*/
+*.zip
+
+# Database files
+data/*.db
+*.db
+
+# Logs
+logs/
+*.log
+
+# Virtual envs
+env/
+.venv/
+
+# Backups
+data/backups/
+
+# OS metadata, IDE settings
+.DS_Store
+.vscode/
+.idea/
+
